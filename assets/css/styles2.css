@@ -1,0 +1,866 @@
+:root {
+  --ink: #0B0B0C;
+  --paper: #FFFFFF;
+  --line: #E4E4E2;
+  --mut: #5F5C56;
+  --surface-dark: #0B0B0C;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.band :focus-visible,
+.pay-card:focus-visible,
+.media-toggle:focus-visible {
+  outline-color: var(--paper);
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* STICKY DUAL-ROW SWISS HEADER */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hd .logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: 1px solid var(--ink);
+  padding: 3px;
+  background: var(--paper);
+  flex: none;
+}
+
+.station-pill {
+  font: 700 10px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.hd .toc {
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 9px 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+
+.hd .toc:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ROW 2: 5-STEP JOURNEY TRACKER */
+.journey-nav {
+  background: var(--paper);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.journey-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(96px, 1fr));
+  border-left: 1px solid var(--ink);
+}
+
+.journey-list li {
+  border-right: 1px solid var(--ink);
+}
+
+.j-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 8px;
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.j-step b {
+  font-weight: 800;
+}
+
+.j-step:hover,
+.j-step.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* TYPOGRAPHY & BADGES */
+.kick {
+  font: 700 11px/1 'Inter', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kick::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.h-mega {
+  font-family: 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+  font-size: clamp(42px, 8vw, 88px);
+}
+
+.h-big {
+  font-family: 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+  font-size: clamp(28px, 4.5vw, 44px);
+}
+
+.lede {
+  font-size: 15px;
+  color: #2a2a2c;
+  max-width: 44ch;
+}
+
+.badge {
+  display: inline-block;
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  padding: 6px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.badge-demo {
+  background: #F4F4F2;
+}
+
+.badge-inv {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.provenance-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  font: 700 11px/1 'Inter', sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  padding: 13px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background: #F4F4F2;
+}
+
+.btn.solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn.solid:hover {
+  background: #222225;
+}
+
+.btn-inv {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.btn-inv:hover {
+  background: #E4E4E2;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* SECTIONS & GRIDS */
+section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sec-intro {
+  margin-bottom: 24px;
+}
+
+.grid2 {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 820px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid3 {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .grid3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* HERO */
+.hero {
+  padding: 44px 0 52px;
+}
+
+.hero-grid {
+  align-items: center;
+}
+
+.hero-sub {
+  font: 800 12px/1.3 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
+
+.media-frame {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.media-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.media-caption {
+  font: 700 10px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.media-toggle {
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--paper);
+  background: transparent;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+
+.media-toggle:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 01. VERIFY & 05. PAY STRIPS */
+.verify-box,
+.pay-box {
+  border: 1px solid var(--ink);
+  padding: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.status-label {
+  font: 700 11px/1.4 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* 02. DISCOVER VERTICAL CARDS */
+.vcard {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--ink);
+}
+
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.q {
+  font: 700 11px/1 'Inter', sans-serif;
+  letter-spacing: 0.16em;
+  color: var(--mut);
+}
+
+.oc-tag {
+  font: 700 9.5px/1 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  padding: 5px 7px;
+}
+
+.vcard h3 {
+  font-family: 'Inter Display', 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.vcard p {
+  font-size: 14px;
+  color: #2a2a2c;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.go {
+  font: 700 11px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  align-self: flex-start;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+}
+
+.go:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* 03. VISIT (INVERTED BAND) */
+.band {
+  background: var(--surface-dark);
+  color: var(--paper);
+}
+
+.band .lede,
+.band p {
+  color: #E4E4E2;
+}
+
+.fact-box {
+  border: 1px solid var(--paper);
+  padding: 18px;
+}
+
+.fact-box h3 {
+  font: 800 13px/1.2 'Inter Display', 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.fact-box p {
+  font-size: 13.5px;
+}
+
+.ride-guide {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #444448;
+}
+
+.ride-head {
+  margin-bottom: 18px;
+}
+
+.ride-head h3 {
+  font: 800 16px/1.2 'Inter Display', 'Inter', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pay-card {
+  text-align: left;
+  border: 1px solid #77777C;
+  background: #141416;
+  color: var(--paper);
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pay-card:hover {
+  border-color: var(--paper);
+}
+
+.pay-card.active {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.pay-card.active p {
+  color: #2a2a2c;
+}
+
+.opt-no {
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.16em;
+  opacity: 0.8;
+}
+
+.pay-card h4 {
+  font: 800 16px/1.15 'Inter Display', 'Inter', sans-serif;
+  text-transform: uppercase;
+}
+
+.pay-card p {
+  font-size: 13px;
+}
+
+.opt-action {
+  font: 700 10px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 1px solid currentColor;
+  padding-top: 10px;
+}
+
+.ride-detail {
+  margin-top: 16px;
+  border: 1px solid var(--paper);
+  padding: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ride-detail strong {
+  display: block;
+  font: 800 12px/1.3 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ride-detail p {
+  font-size: 14px;
+  max-width: 56ch;
+}
+
+/* 04. BOOK — TWO-PART COUNTER SLIP */
+.book-form,
+.slip-output {
+  border: 1px solid var(--ink);
+  padding: 20px;
+  background: var(--paper);
+}
+
+.panel-title {
+  font: 800 13px/1.2 'Inter Display', 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font: 700 10px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.field select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 13.5px;
+}
+
+.field-row {
+  gap: 12px;
+}
+
+.slip-part {
+  border: 1px solid var(--ink);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.slip-part:last-child {
+  margin-bottom: 0;
+}
+
+.part-tag {
+  display: inline-block;
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 8px;
+  margin-bottom: 10px;
+}
+
+.user-steps {
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.user-steps li {
+  margin-bottom: 8px;
+}
+
+.user-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.staff-card {
+  background: #FAF9F6;
+  border-width: 2px;
+}
+
+.staff-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.staff-station {
+  font: 700 11px/1.3 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.staff-item {
+  font-family: 'Inter Display', 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 10px 0 12px;
+}
+
+.staff-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+}
+
+.staff-note {
+  font-size: 11.5px;
+  color: var(--mut);
+  margin-top: 10px;
+}
+
+.slip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.copy-feedback {
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+footer.site {
+  padding: 36px 0 48px;
+}
+
+footer.site .cols {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 760px) {
+  footer.site .cols {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+footer.site h4 {
+  font: 800 12px/1 'Inter Display', 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.footer-def {
+  font-size: 13px;
+  color: #2a2a2c;
+  max-width: 44ch;
+}
+
+footer.site a {
+  display: block;
+  font-size: 12.5px;
+  padding: 4px 0;
+  color: #2a2a2c;
+}
+
+footer.site a:hover {
+  text-decoration: underline;
+}
+
+footer.site .fine {
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 24px;
+  max-width: 78ch;
+}
+
+/* MODAL */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(11, 11, 12, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 560px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 22px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-lede {
+  margin: 12px 0 16px;
+}
+
+.state {
+  border: 1px solid var(--ink);
+  padding: 14px;
+  background: #FAF9F6;
+}
+
+.state .tag {
+  display: inline-block;
+  font: 700 10px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  padding: 5px 8px;
+  margin-bottom: 8px;
+}
+
+.state p {
+  font-size: 13.5px;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 640px) {
+  .station-pill {
+    display: none;
+  }
+
+  .hd {
+    padding: 10px 14px;
+  }
+
+  .hd .toc {
+    font-size: 9px;
+    padding: 8px 9px;
+    letter-spacing: 0.1em;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+}

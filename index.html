@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>See it before you go | SRCHN — Liverpool Street (Elizabeth line)</title>
+  <meta name="description" content="SRCHN Liverpool Street (Elizabeth line) single-station cultural discovery prototype: PULSE, PEOPLE, PLACES, station guidance, and counter slip helper.">
+  <link rel="icon" href="assets/images/srchn-lockup.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- STICKY DUAL-ROW SWISS HEADER -->
+  <header class="site-header">
+    <div class="header-top-row">
+      <a href="#top" class="brand-link" aria-label="SRCHN Liverpool Street home">
+        <img class="brand-logo" src="assets/images/srchn-lockup.png" alt="SRCHN" width="512" height="512" loading="eager" decoding="async">
+        <span class="station-pill">LIVERPOOL STREET · ELIZABETH LINE</span>
+      </a>
+      <button type="button" class="community-button" id="openCommunityBtn" aria-haspopup="dialog" aria-controls="communityModal">
+        THE OFFLINE COMMUNITY
+      </button>
+    </div>
+
+    <!-- ROW 2: STICKY 5-STEP JOURNEY NAVIGATION & PROGRESS TRACKER -->
+    <nav class="step-nav" aria-label="Customer Journey">
+      <div class="layout-container">
+        <ol class="step-list" id="journeyTracker">
+          <li><a href="#verify" class="step-link" data-step="verify"><b>01</b> <span>VERIFY</span></a></li>
+          <li><a href="#discover" class="step-link" data-step="discover"><b>02</b> <span>DISCOVER</span></a></li>
+          <li><a href="#visit" class="step-link" data-step="visit"><b>03</b> <span>VISIT</span></a></li>
+          <li><a href="#book" class="step-link" data-step="book"><b>04</b> <span>BOOK</span></a></li>
+          <li><a href="#pay" class="step-link" data-step="pay"><b>05</b> <span>PAY</span></a></li>
+        </ol>
+        
+        <div class="progress-strip" aria-live="polite">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="journeyProgressBar">
+            <div class="progress-fill" id="journeyProgressFill"></div>
+          </div>
+          <span class="progress-label" id="journeyProgressLabel">STATION READINESS: 0 / 5</span>
+          <button type="button" class="reset-demo-btn" id="resetDemoBtn">RESET DEMO</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="layout-container layout-two-col hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">VIDEO-FIRST CULTURAL DISCOVERY</p>
+          <h1 class="hero-title" id="hero-heading">
+            SEE IT<br>BEFORE<br>YOU GO.
+          </h1>
+          <p class="lead-copy hero-subtitle">LIVERPOOL STREET STATION — ELIZABETH LINE</p>
+          <p class="lead-copy">
+            Preview the platform atmosphere, check step-free access and ticketing rules, and prepare a counter slip before stepping into East London.
+          </p>
+          <div class="provenance-row">
+            <span class="status-badge">CONFIRMED STATION INFO</span>
+            <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+          </div>
+          <div class="action-group">
+            <a class="action-btn action-btn--primary" href="#discover">EXPLORE STATION</a>
+            <a class="action-btn" href="#visit">HOW TO RIDE &amp; PAY</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="media-frame">
+            <video
+              id="heroVideo"
+              class="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/images/pexels-zenith-3341173-9726015_3.jpg"
+            >
+              <source src="assets/videos/Commuters_walking_through_statio…_ad16968c.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="media-bar">
+              <span class="media-caption">LIVERPOOL STREET CONCOURSE · 4S LOOP</span>
+              <button type="button" class="media-toggle" id="videoToggleBtn" aria-pressed="false">PAUSE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. VERIFY -->
+    <section id="verify" aria-labelledby="verify-heading">
+      <div class="layout-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">STEP 01 · IDENTITY &amp; TRUST</p>
+            <h2 class="section-title" id="verify-heading">01. VERIFY</h2>
+          </div>
+          <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+        </div>
+
+        <div class="verify-box">
+          <div class="verify-info">
+            <p class="status-label">CURRENT SESSION STATUS: <strong id="verifyStatusText">GUEST EXPLORER</strong></p>
+            <p id="verifyDesc" class="lead-copy">
+              Browse station guidance and cultural previews freely as a guest, or switch to KYC-verified status to simulate SRCHN member continuity across offline community events.
+            </p>
+          </div>
+          <div class="verify-actions">
+            <button type="button" class="action-btn action-btn--primary" id="verifyToggleBtn" aria-pressed="false">
+              SWITCH TO KYC-VERIFIED USER
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. DISCOVER -->
+    <section id="discover" aria-labelledby="discover-heading">
+      <div class="layout-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">STEP 02 · CULTURAL GATEWAY</p>
+            <h2 class="section-title" id="discover-heading">02. DISCOVER</h2>
+          </div>
+          <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+        </div>
+        <p class="lead-copy section-intro">
+          Three verticals connected by <strong>The Offline Community</strong> around Liverpool Street and Bishopsgate.
+        </p>
+
+        <div class="layout-three-col">
+          <!-- PULSE -->
+          <article class="discovery-card" id="pulse">
+            <div class="card-media">
+              <img src="assets/images/pexels-vince-32020868.jpg" alt="Overhead view of a busy multi-level indoor courtyard bar and restaurant with geometric tiled floors, hanging greenery, brick walls, and people dining and socialising" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-index">01 · PULSE</span>
+                <span class="community-tag">OFFLINE COMMUNITY</span>
+              </div>
+              <h3>WHAT IS HAPPENING.</h3>
+              <p>Late-evening listening sessions, Bishopsgate gallery openings, and weekend design markets within a 6-minute walk of the Broadgate exit.</p>
+              <a href="#visit" class="card-action">PLAN STATION ARRIVAL →</a>
+            </div>
+          </article>
+
+          <!-- PEOPLE -->
+          <article class="discovery-card" id="people">
+            <div class="card-media">
+              <img src="assets/images/pexels-pavel-danilyuk-6925188.jpg" alt="Overhead view of three people sketching and painting botanical watercolours together at a wooden workshop table with a paint palette" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-index">02 · PEOPLE</span>
+                <span class="community-tag">OFFLINE COMMUNITY</span>
+              </div>
+              <h3>WHO MAKES CULTURE.</h3>
+              <p>Independent sound curators, architectural walk hosts, and neighbourhood collectives anchoring East London's creative scene.</p>
+              <button type="button" class="card-action card-action--button" data-open-community>MEET COMMUNITY HOSTS →</button>
+            </div>
+          </article>
+
+          <!-- PLACES -->
+          <article class="discovery-card" id="places">
+            <div class="card-media">
+              <img src="assets/images/fietzfotos-london-3261953_1920.jpg" alt="Vaulted concourse roof, escalators, and commuters at London Liverpool Street station" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-index">03 · PLACES</span>
+                <span class="community-tag">OFFLINE COMMUNITY</span>
+              </div>
+              <h3>WHERE CULTURE HAPPENS.</h3>
+              <p>From the cathedral-like Elizabeth line caverns beneath Liverpool Street to hidden courtyards in Spitalfields and Shoreditch.</p>
+              <a href="#visit" class="card-action">VIEW STATION EXITS →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. VISIT -->
+    <section id="visit" class="station-band--dark" aria-labelledby="visit-heading">
+      <div class="layout-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">STEP 03 · STATION GUIDANCE &amp; HOW TO RIDE</p>
+            <h2 class="section-title" id="visit-heading">03. VISIT</h2>
+          </div>
+          <span class="status-badge status-badge--inverted">CONFIRMED STATION INFO</span>
+        </div>
+
+        <!-- CONFIRMED STATION FACTS -->
+        <div class="layout-three-col station-facts">
+          <div class="fact-box">
+            <h3>STEP-FREE &amp; ENTRANCES</h3>
+            <p>Full step-free lift access from street to Elizabeth line platforms via both <strong>Broadgate (Liverpool Street)</strong> and <strong>Moorgate</strong> entrances.</p>
+          </div>
+          <div class="fact-box">
+            <h3>INTERCHANGES</h3>
+            <p>Direct connections to Central, Circle, Hammersmith &amp; City, and Metropolitan Underground lines, London Overground, and National Rail services.</p>
+          </div>
+          <div class="fact-box">
+            <h3>TICKET COUNTER LOCATION</h3>
+            <p>Staffed ticket windows are located on the <strong>Main Concourse</strong>. Self-service Oyster &amp; ticket machines sit in both Broadgate and Moorgate ticket halls.</p>
+          </div>
+        </div>
+
+        <!-- WAYFINDER: MAIN CONCOURSE -> ELIZABETH LINE -->
+        <div class="wayfinding-block" id="wayfinding" aria-labelledby="wayfinding-title">
+          <div class="wayfinding-header">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="eyebrow">TRANSFERS &amp; ENTRANCES</span>
+            <h3 id="wayfinding-title">From the Main Concourse to the Elizabeth Line</h3>
+          </div>
+
+          <div class="wayfinding-grid">
+            <div class="wayfinding-step">
+              <span class="step-num">01 / FASTEST ROUTE</span>
+              <h4>Blomfield St &amp; Broadgate plaza</h4>
+              <p>Head out toward Broadgate / Old Broad Street and use the dedicated Elizabeth line entrance (around the Liverpool Street / Broad Street Place plaza) to avoid doubling back underground.</p>
+            </div>
+
+            <div class="wayfinding-step">
+              <span class="step-num">02 / INDOOR TRANSFER</span>
+              <h4>Underground &amp; connecting passages</h4>
+              <p>Stay inside and follow Tube/Elizabeth line signage through the lower concourse links—expect longer walks at peak times than going straight to the dedicated entrance.</p>
+            </div>
+
+            <div class="wayfinding-step">
+              <span class="step-num">03 / PLATFORM ENDS &amp; ACCESS</span>
+              <h4>East vs. west exits</h4>
+              <p>Use the east (Liverpool Street) end for Bishopsgate, Spitalfields, and Broadgate, or the west (Moorgate) end for Moorgate and Barbican. Check live TfL lift status if you need step-free transfers between National Rail and Tube lines.</p>
+            </div>
+          </div>
+        
+          <div class="wayfinding-maps-bar" aria-label="Google Maps station guidance">
+            <div class="wayfinding-maps-copy">
+              <span class="maps-label">LIVE TURN-BY-TURN</span>
+              <p>Open Liverpool Street and the Elizabeth line entrances directly in Google Maps for walking &amp; lift routing.</p>
+            </div>
+
+            <div class="wayfinding-maps-actions">
+              <a
+                class="action-btn action-btn--light wayfinding-map-btn"
+                href="https://www.google.com/maps/search/?api=1&query=Liverpool+Street+Elizabeth+line+station+London"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OPEN ELIZABETH LINE IN MAPS ↗
+              </a>
+              <a
+                class="action-btn wayfinding-map-btn wayfinding-map-btn--ghost"
+                href="https://www.google.com/maps/dir/?api=1&destination=Liverpool+Street+Station+London&travelmode=walking"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WALKING DIRECTIONS ↗
+              </a>
+              <button
+                type="button"
+                class="media-toggle"
+                data-map-toggle
+                aria-expanded="false"
+                aria-controls="wayfindingMapEmbed"
+              >
+                SHOW EMBED
+              </button>
+            </div>
+          </div>
+
+        <div class="wayfinding-map-embed" id="wayfindingMapEmbed" hidden>
+          <iframe
+            title="Google Maps view of London Liverpool Street Station"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Liverpool+Street+Station+London&output=embed"
+          ></iframe>
+        </div>
+        
+        </div>
+
+        <!-- WHEN TO USE WHAT: CONTACTLESS vs OYSTER vs TRAVELCARD -->
+        <div class="ride-guide">
+          <div class="ride-head">
+            <h3>HOW TO RIDE &amp; PAY — WHEN TO USE WHAT</h3>
+            <p>Elizabeth line trains are unreserved metro-style services. Choose how you want to pass through the barriers:</p>
+          </div>
+
+          <div class="layout-three-col payment-options" role="tablist" aria-label="Payment and ticketing options">
+            <button type="button" class="fare-option active" role="tab" aria-selected="true" data-ride="contactless">
+              <span class="fare-number">OPTION 01</span>
+              <h4>CONTACTLESS CARD / PHONE</h4>
+              <p><strong>Best for:</strong> Most single or daily journeys without queuing.</p>
+              <span class="fare-action">TAP IN &amp; OUT AT BARRIERS</span>
+            </button>
+
+            <button type="button" class="fare-option" role="tab" aria-selected="false" data-ride="oyster">
+              <span class="fare-number">OPTION 02</span>
+              <h4>OYSTER CARD</h4>
+              <p><strong>Best for:</strong> Paying with cash, adding a UK Railcard discount, or avoiding foreign card fees.</p>
+              <span class="fare-action">GET / TOP UP AT COUNTER</span>
+            </button>
+
+            <button type="button" class="fare-option" role="tab" aria-selected="false" data-ride="travelcard">
+              <span class="fare-number">OPTION 03</span>
+              <h4>PAPER TRAVELCARD</h4>
+              <p><strong>Best for:</strong> Group day trips, National Rail paper-ticket extensions, or printed receipts.</p>
+              <span class="fare-action">BUY AT TICKET COUNTER</span>
+            </button>
+          </div>
+
+          <!-- DYNAMIC GUIDANCE READOUT -->
+          <div class="ride-detail" id="rideDetailBox" role="region" aria-live="polite">
+            <div class="ride-detail-copy">
+              <strong id="rideDetailTitle">USE CONTACTLESS — NO COUNTER VISIT NEEDED</strong>
+              <p id="rideDetailText">
+                Touch your contactless bank card, Apple Pay, or Google Pay on the yellow card reader at the Liverpool Street barriers when entering, and touch out with the same device at your destination. Daily fare capping applies automatically.
+              </p>
+            </div>
+            <div class="ride-detail-cta" id="rideDetailCtaWrap">
+              <a href="#book" class="action-btn action-btn--light" id="rideToBookBtn">NEED AN OYSTER / TRAVELCARD INSTEAD? →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. BOOK (TWO-PART COUNTER SLIP GENERATOR) -->
+    <section id="book" aria-labelledby="book-heading">
+      <div class="layout-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">STEP 04 · PREPARE COUNTER SLIP</p>
+            <h2 class="section-title" id="book-heading">04. BOOK</h2>
+          </div>
+          <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+        </div>
+        <p class="lead-copy section-intro">
+          Buying an Oyster card or paper Travelcard at Liverpool Street? Build a clear two-part slip below—with step-by-step instructions for you and a large-print Order Card to read out or show to ticket counter staff.
+        </p>
+
+        <div class="layout-two-col book-grid">
+          <!-- LEFT PANEL: ORDER SELECTION -->
+          <form class="book-form" id="counterSlipForm">
+            <h3 class="panel-title">ORDER SELECTION</h3>
+
+            <div class="field">
+              <label for="passType">PASS / CARD TYPE</label>
+              <select id="passType" name="passType">
+                <option value="New Oyster Card + £10.00 Pay-As-You-Go Credit">New Oyster Card + £10.00 Credit (Demo Suggestion)</option>
+                <option value="Oyster Card Top-Up (£15.00 Pay-As-You-Go)">Oyster Card Top-Up — £15.00 (Demo Suggestion)</option>
+                <option value="1-Day Paper Travelcard (Zones 1–2)">1-Day Paper Travelcard (Zones 1–2)</option>
+                <option value="1-Day Paper Travelcard (Zones 1–6 / Heathrow)">1-Day Paper Travelcard (Zones 1–6 / Heathrow)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="destinationContext">DESTINATION / ROUTE CONTEXT</label>
+              <select id="destinationContext" name="destinationContext">
+                <option value="Central London (Tottenham Court Road / Paddington)">Central London (Tottenham Court Road / Paddington)</option>
+                <option value="Docklands (Canary Wharf / Custom House)">Docklands (Canary Wharf / Custom House)</option>
+                <option value="West London / Heathrow Terminals 2–5">West London / Heathrow Terminals 2–5</option>
+                <option value="Eastbound (Stratford / Abbey Wood)">Eastbound (Stratford / Abbey Wood)</option>
+              </select>
+            </div>
+
+            <div class="layout-two-col field-row">
+              <div class="field">
+                <label for="passengerQty">QUANTITY</label>
+                <select id="passengerQty" name="passengerQty">
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="counterPayMethod">PAYMENT AT COUNTER</label>
+                <select id="counterPayMethod" name="counterPayMethod">
+                  <option value="Cash (GBP)">Cash (GBP)</option>
+                  <option value="Debit / Credit Card">Debit / Credit Card</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="action-btn action-btn--primary full-btn">REFRESH COUNTER SLIP</button>
+          </form>
+
+          <!-- RIGHT PANEL: TWO-PART COUNTER SLIP -->
+          <div class="counter-slip-panel" aria-live="polite">
+            <h3 class="panel-title">READY FOR THE COUNTER</h3>
+
+            <!-- PART 1: INSTRUCTIONS FOR YOU -->
+            <div class="slip-part">
+              <span class="part-tag">PART 1 · INSTRUCTIONS FOR YOU</span>
+              <ol class="user-steps">
+                <li>Walk to the <strong>Main Concourse Ticket Office</strong> at London Liverpool Street Station (follow signs for National Rail / Elizabeth line Ticket Office).</li>
+                <li>Read out the Order Card below to the clerk—or turn your phone screen toward the window.</li>
+                <li>Pay by <strong id="instrPayMethod">Cash (GBP)</strong> at the counter, collect your card/ticket, and follow purple Elizabeth line signs to Platforms A &amp; B.</li>
+              </ol>
+            </div>
+
+            <!-- PART 2: ORDER CARD FOR STAFF -->
+            <div class="slip-part staff-card" id="staffCounterCard">
+              <div class="staff-top">
+                <span class="part-tag">PART 2 · ORDER CARD FOR STAFF</span>
+                <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+              </div>
+              <p class="staff-station">LONDON LIVERPOOL STREET (ELIZABETH LINE)</p>
+              <p class="staff-item" id="slipOrderLine">1× New Oyster Card + £10.00 Credit (Demo Suggestion)</p>
+              <p class="staff-meta">
+                <span>ROUTE CONTEXT: <strong id="slipRouteLine">Central London (Tottenham Court Road / Paddington)</strong></span><br>
+                <span>PAYING AT WINDOW BY: <strong id="slipPayLine">Cash (GBP)</strong></span><br>
+                <span>SESSION STATUS: <strong id="slipVerifyLine">Guest Explorer</strong></span>
+              </p>
+              <p class="staff-note">Helper slip only — pay directly at the official station ticket counter.</p>
+              <div class="slip-actions">
+                <button type="button" class="action-btn" id="copySlipBtn">COPY ORDER TEXT</button>
+                <span class="copy-feedback" id="copyFeedback" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PAY AT COUNTER -->
+    <section id="pay" aria-labelledby="pay-heading">
+      <div class="layout-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">STEP 05 · IN-PERSON COMPLETION</p>
+            <h2 class="section-title" id="pay-heading">05. PAY — AT THE STATION COUNTER</h2>
+          </div>
+          <span class="status-badge status-badge--demo">DEMO PROTOTYPE DATA</span>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-copy">
+            <p class="status-label">COUNTER PAYMENT STATUS: <strong id="payStatusText">AWAITING COUNTER PAYMENT AT LIVERPOOL STREET</strong></p>
+            <p class="lead-copy">
+              SRCHN does not collect online ticket payments. Present your Counter Order Card above at the staffed Liverpool Street ticket office to pay in person and collect your Oyster card or paper Travelcard.
+            </p>
+          </div>
+          <div class="pay-actions">
+            <button type="button" class="action-btn action-btn--primary" id="markPaidBtn" aria-pressed="false">
+              MARK AS PAID AT COUNTER (DEMO)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="layout-container">
+      <div class="footer-columns">
+        <div>
+          <h4>SRCHN — SEE IT BEFORE YOU GO.</h4>
+          <p class="footer-def">
+            SRCHN is a video-first cultural discovery platform connecting PULSE (what is happening), PEOPLE (who makes culture), PLACES (where culture happens), and The Offline Community.
+          </p>
+        </div>
+        <div>
+          <h4>VERTICALS</h4>
+          <a href="#pulse">PULSE</a>
+          <a href="#people">PEOPLE</a>
+          <a href="#places">PLACES</a>
+          <a href="#discover" data-open-community>THE OFFLINE COMMUNITY</a>
+        </div>
+        <div>
+          <h4>JOURNEY</h4>
+          <a href="#verify">01. VERIFY</a>
+          <a href="#discover">02. DISCOVER</a>
+          <a href="#visit">03. VISIT</a>
+          <a href="#book">04. BOOK</a>
+          <a href="#pay">05. PAY</a>
+        </div>
+      </div>
+      <p class="fine-print">
+        PROVENANCE NOTICE: Confirmed station access and TfL payment rules are labeled CONFIRMED STATION INFO. Simulated cultural listings, suggested top-up amounts, and interactive counter states are labeled DEMO PROTOTYPE DATA for investor demonstration purposes.
+      </p>
+    </div>
+  </footer>
+
+  <!-- THE OFFLINE COMMUNITY MODAL -->
+  <div class="modal-overlay" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <span class="eyebrow">CROSS-VERTICAL LAYER</span>
+        <button type="button" class="action-btn" id="closeCommunityBtn" aria-label="Close modal">CLOSE</button>
+      </div>
+      <h3 class="section-title" id="modalTitle">THE OFFLINE COMMUNITY</h3>
+      <p class="lead-copy modal-lede">
+        The Offline Community connects SRCHN's three verticals—<strong>PULSE</strong>, <strong>PEOPLE</strong>, and <strong>PLACES</strong>—into real-world gatherings anchored around transit hubs like Liverpool Street.
+      </p>
+      <div class="featured-event-box">
+        <span class="event-tag">DEMO PROTOTYPE DATA · LIVERPOOL STREET ANCHOR</span>
+        <p><strong>Bishopsgate Sound &amp; Architecture Walk:</strong> Meet at Broadgate Exit (Step-Free Lift Level) · Hosted by East London collectives.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
