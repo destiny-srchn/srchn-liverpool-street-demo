@@ -1,5 +1,83 @@
+/* =========================================================
+   CONTENTS
+   1. Header: journey tracker & progress
+   2. Hero video
+   3. 01 Verify
+   4. 02 Discover
+   5. 03 Visit (ride selector, map embed)
+   6. 04 Book (counter slip)
+   7. 05 Pay
+   8. Community modal
+   9. Reset demo (uses all of the above, so it stays last)
+   ========================================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. HERO VIDEO PLAY / PAUSE & REDUCED MOTION
+  /* =========================================================
+     1. HEADER: JOURNEY TRACKER & PROGRESS
+     ========================================================= */
+  const stepLinks = document.querySelectorAll(".step-link[data-step]");
+  const progressBar = document.getElementById("journeyProgressBar");
+  const progressFill = document.getElementById("journeyProgressFill");
+  const progressLabel = document.getElementById("journeyProgressLabel");
+  const completedSteps = new Set();
+  const TOTAL_STEPS = 5;
+
+  function updateProgressUI() {
+    const count = completedSteps.size;
+    const pct = (count / TOTAL_STEPS) * 100;
+
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressBar) progressBar.setAttribute("aria-valuenow", String(count));
+    if (progressLabel) {
+      progressLabel.textContent =
+        count === TOTAL_STEPS
+          ? "READY TO RIDE: 5 / 5 ✓"
+          : `STATION READINESS: ${count} / ${TOTAL_STEPS}`;
+    }
+
+    stepLinks.forEach((link) => {
+      link.classList.toggle("is-done", completedSteps.has(link.getAttribute("data-step")));
+    });
+  }
+
+  function markStepDone(stepId) {
+    if (!completedSteps.has(stepId)) {
+      completedSteps.add(stepId);
+      updateProgressUI();
+    }
+  }
+
+  // Highlight the current step while scrolling
+  const trackedSections = ["verify", "discover", "visit", "book", "pay"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function setActiveStep(stepId) {
+    stepLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("data-step") === stepId);
+    });
+  }
+
+  if ("IntersectionObserver" in window && trackedSections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveStep(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+    );
+
+    trackedSections.forEach((sec) => observer.observe(sec));
+  }
+
+  updateProgressUI();
+
+  /* =========================================================
+     2. HERO VIDEO: PLAY / PAUSE & REDUCED MOTION
+     ========================================================= */
   const heroVideo = document.getElementById("heroVideo");
   const videoToggleBtn = document.getElementById("videoToggleBtn");
 
@@ -24,7 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. 01. VERIFY TOGGLE (GUEST EXPLORER <-> KYC-VERIFIED USER)
+  /* =========================================================
+     3. 01 VERIFY: GUEST <-> KYC-VERIFIED
+     ========================================================= */
   const verifyToggleBtn = document.getElementById("verifyToggleBtn");
   const verifyStatusText = document.getElementById("verifyStatusText");
   const verifyDesc = document.getElementById("verifyDesc");
@@ -52,7 +132,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. 03. VISIT — HOW TO RIDE & PAY SELECTOR
+  if (verifyToggleBtn) {
+    verifyToggleBtn.addEventListener("click", () => markStepDone("verify"));
+  }
+
+  /* =========================================================
+     4. 02 DISCOVER
+     ========================================================= */
+  document.querySelectorAll(".discovery-card .card-action").forEach((el) => {
+    el.addEventListener("click", () => markStepDone("discover"));
+  });
+
+  /* =========================================================
+     5. 03 VISIT: RIDE & PAY SELECTOR, MAP EMBED
+     ========================================================= */
   const fareOptions = document.querySelectorAll(".fare-option[data-ride]");
   const rideDetailTitle = document.getElementById("rideDetailTitle");
   const rideDetailText = document.getElementById("rideDetailText");
@@ -93,10 +186,26 @@ document.addEventListener("DOMContentLoaded", () => {
           rideDetailCtaWrap.hidden = !info.showBookCta;
         }
       }
+
+      markStepDone("visit");
     });
   });
 
-  // 4. 04. BOOK — TWO-PART COUNTER SLIP GENERATOR & COPY
+  const mapToggle = document.querySelector("[data-map-toggle]");
+  const mapEmbed = document.getElementById("wayfindingMapEmbed");
+
+  if (mapToggle && mapEmbed) {
+    mapToggle.addEventListener("click", () => {
+      const expanded = mapToggle.getAttribute("aria-expanded") === "true";
+      mapToggle.setAttribute("aria-expanded", String(!expanded));
+      mapToggle.textContent = expanded ? "SHOW EMBED" : "HIDE EMBED";
+      mapEmbed.hidden = expanded;
+    });
+  }
+
+  /* =========================================================
+     6. 04 BOOK: COUNTER SLIP GENERATOR & COPY
+     ========================================================= */
   const counterSlipForm = document.getElementById("counterSlipForm");
   const passTypeSelect = document.getElementById("passType");
   const destinationSelect = document.getElementById("destinationContext");
@@ -132,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
     counterSlipForm.addEventListener("submit", (e) => {
       e.preventDefault();
       updateCounterSlip();
+      markStepDone("book");
       if (copyFeedback) {
         copyFeedback.textContent = "SLIP REFRESHED";
         setTimeout(() => {
@@ -143,6 +253,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (copySlipBtn) {
     copySlipBtn.addEventListener("click", async () => {
+      markStepDone("book");
+
       const orderText = [
         "LONDON LIVERPOOL STREET (ELIZABETH LINE)",
         `REQUEST: ${slipOrderLine ? slipOrderLine.textContent : ""}`,
@@ -166,7 +278,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateCounterSlip();
 
-  // 5. 05. PAY AT COUNTER STATUS TOGGLE
+  /* =========================================================
+     7. 05 PAY: COUNTER STATUS TOGGLE
+     ========================================================= */
   const markPaidBtn = document.getElementById("markPaidBtn");
   const payStatusText = document.getElementById("payStatusText");
   let markedPaidDemo = false;
@@ -186,7 +300,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. THE OFFLINE COMMUNITY MODAL
+  if (markPaidBtn) {
+    markPaidBtn.addEventListener("click", () => markStepDone("pay"));
+  }
+
+  /* =========================================================
+     8. COMMUNITY MODAL
+     ========================================================= */
   const communityModal = document.getElementById("communityModal");
   const openCommunityBtn = document.getElementById("openCommunityBtn");
   const closeCommunityBtn = document.getElementById("closeCommunityBtn");
@@ -235,96 +355,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 7. JOURNEY BAR ACTIVE STATE ON SCROLL
-  const stepLinks = document.querySelectorAll(".step-link[data-step]");
-  const trackedSections = ["verify", "discover", "visit", "book", "pay"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  function setActiveStep(stepId) {
-    stepLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("data-step") === stepId);
-    });
-  }
-
-  if ("IntersectionObserver" in window && trackedSections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveStep(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
-    );
-
-    trackedSections.forEach((sec) => observer.observe(sec));
-  }
-
-  // 8. GAMIFICATION: 5-STEP COMPLETION TRACKER & RESET DEMO
-  const progressBar = document.getElementById("journeyProgressBar");
-  const progressFill = document.getElementById("journeyProgressFill");
-  const progressLabel = document.getElementById("journeyProgressLabel");
+  /* =========================================================
+     9. RESET DEMO
+     ========================================================= */
   const resetDemoBtn = document.getElementById("resetDemoBtn");
-  const completedSteps = new Set();
-  const TOTAL_STEPS = 5;
 
-  function updateProgressUI() {
-    const count = completedSteps.size;
-    const pct = (count / TOTAL_STEPS) * 100;
-
-    if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressBar) progressBar.setAttribute("aria-valuenow", String(count));
-    if (progressLabel) {
-      progressLabel.textContent =
-        count === TOTAL_STEPS
-          ? "READY TO RIDE: 5 / 5 ✓"
-          : `STATION READINESS: ${count} / ${TOTAL_STEPS}`;
-    }
-
-    stepLinks.forEach((link) => {
-      link.classList.toggle("is-done", completedSteps.has(link.getAttribute("data-step")));
-    });
-  }
-
-  function markStepDone(stepId) {
-    if (!completedSteps.has(stepId)) {
-      completedSteps.add(stepId);
-      updateProgressUI();
-    }
-  }
-
-  // Wire completion triggers to each of the 5 steps
-  if (verifyToggleBtn) {
-    verifyToggleBtn.addEventListener("click", () => markStepDone("verify"));
-  }
-
-  document.querySelectorAll(".discovery-card .card-action").forEach((el) => {
-    el.addEventListener("click", () => markStepDone("discover"));
-  });
-
-  fareOptions.forEach((card) => {
-    card.addEventListener("click", () => markStepDone("visit"));
-  });
-
-  if (counterSlipForm) {
-    counterSlipForm.addEventListener("submit", () => markStepDone("book"));
-  }
-  if (copySlipBtn) {
-    copySlipBtn.addEventListener("click", () => markStepDone("book"));
-  }
-
-  if (markPaidBtn) {
-    markPaidBtn.addEventListener("click", () => markStepDone("pay"));
-  }
-
-  // Reset Demo button (great for live walkthroughs)
   if (resetDemoBtn) {
     resetDemoBtn.addEventListener("click", () => {
-      completedSteps.clear();
-      updateProgressUI();
-
       // Reset 01. VERIFY
       if (isKycVerified && verifyToggleBtn) verifyToggleBtn.click();
 
@@ -341,27 +378,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // Reset 05. PAY
       if (markedPaidDemo && markPaidBtn) markPaidBtn.click();
 
-      // Clear any auto-marked steps triggered by the clicks above
+      // Clear progress last, because the clicks above mark steps as done
       completedSteps.clear();
       updateProgressUI();
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
-
-  updateProgressUI();
-
-  const mapToggle = document.querySelector('[data-map-toggle]');
-  const mapEmbed = document.getElementById('wayfindingMapEmbed');
-
-  if (mapToggle && mapEmbed) {
-    mapToggle.addEventListener('click', () => {
-      const expanded = mapToggle.getAttribute('aria-expanded') === 'true';
-      mapToggle.setAttribute('aria-expanded', String(!expanded));
-      mapToggle.textContent = expanded ? 'SHOW EMBED' : 'HIDE EMBED';
-      mapEmbed.hidden = expanded;
-    });
-  }
-
-
 });
