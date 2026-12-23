@@ -129,11 +129,9 @@ document.addEventListener("DOMContentLoaded", () => {
         verifyToggleBtn.textContent = "SWITCH TO KYC-VERIFIED USER";
         if (slipVerifyLine) slipVerifyLine.textContent = "Guest Explorer";
       }
-    });
-  }
 
-  if (verifyToggleBtn) {
-    verifyToggleBtn.addEventListener("click", () => markStepDone("verify"));
+      markStepDone("verify");
+    });
   }
 
   /* =========================================================
@@ -297,11 +295,9 @@ document.addEventListener("DOMContentLoaded", () => {
         payStatusText.textContent = "AWAITING COUNTER PAYMENT AT LIVERPOOL STREET";
         markPaidBtn.textContent = "MARK AS PAID AT COUNTER (DEMO)";
       }
-    });
-  }
 
-  if (markPaidBtn) {
-    markPaidBtn.addEventListener("click", () => markStepDone("pay"));
+      markStepDone("pay");
+    });
   }
 
   /* =========================================================
@@ -368,6 +364,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // Reset 03. VISIT back to Contactless
       const defaultRide = document.querySelector('.fare-option[data-ride="contactless"]');
       if (defaultRide) defaultRide.click();
+
+      // Close the map embed if it is open
+      if (mapToggle && mapEmbed && !mapEmbed.hidden) mapToggle.click();
 
       // Reset 04. BOOK form
       if (counterSlipForm) {
