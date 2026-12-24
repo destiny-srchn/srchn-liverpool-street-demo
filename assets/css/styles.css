@@ -379,10 +379,17 @@ header.site-header {
   font-weight: 800;
 }
 
-.step-link:hover,
 .step-link.is-active {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Hover only with a mouse, so a tapped step doesn't stay lit on touch screens */
+@media (hover: hover) {
+  .step-link:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 /* Completed step stamp */

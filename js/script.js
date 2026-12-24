@@ -67,10 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
     );
 
     trackedSections.forEach((sec) => observer.observe(sec));
+
+    // The hero has no step, so reaching it clears the highlight
+    const hero = document.querySelector(".hero-section");
+    if (hero) observer.observe(hero);
   }
 
   updateProgressUI();
