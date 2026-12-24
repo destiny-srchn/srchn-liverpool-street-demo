@@ -693,6 +693,22 @@ header.site-header {
   color: var(--line);
 }
 
+/* Travel notice */
+.station-alert {
+  border: 1px solid var(--accent-yellow);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.station-alert summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.station-alert p {
+  margin-top: 8px;
+}
+
 /* Station facts */
 .fact-box {
   border: 1px solid var(--paper);
@@ -1011,7 +1027,7 @@ header.site-header {
   padding: 11px 12px;
   border: 1px solid var(--ink);
   background: var(--paper);
-  font-size: 13.5px;
+  font-size: 16px; /* under 16px makes iPhones zoom in */
 }
 
 .field-row {

@@ -160,8 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showBookCta: false
     },
     oyster: {
-      title: "USE OYSTER CARD — PREPARE A COUNTER SLIP BELOW",
-      text: "Choose an Oyster card if you prefer paying with cash, hold a UK Railcard discount to set on your card, or want a dedicated transit card. Use Step 04 (BOOK) below to generate a Counter Slip for the Main Concourse ticket office.",
+      title: "USE OYSTER CARD — NEW CARDS COME FROM UNDERGROUND MACHINES",
+      text: "Choose an Oyster card if you prefer paying with cash, have a UK Railcard discount (ask Underground station staff to add it), or want a dedicated transit card. Buy a new card at a London Underground ticket machine. To top up at the ticket office, use Step 04 (BOOK) below to prepare a Counter Slip.",
       showBookCta: true
     },
     travelcard: {
@@ -221,6 +221,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const copySlipBtn = document.getElementById("copySlipBtn");
   const copyFeedback = document.getElementById("copyFeedback");
 
+  const counterSteps = document.getElementById("counterSteps");
+  const machineSteps = document.getElementById("machineSteps");
+  const staffCounterCard = document.getElementById("staffCounterCard");
+
   function updateCounterSlip() {
     if (!passTypeSelect || !qtySelect || !payMethodSelect || !destinationSelect) return;
 
@@ -233,6 +237,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (slipRouteLine) slipRouteLine.textContent = route;
     if (slipPayLine) slipPayLine.textContent = payMethod;
     if (instrPayMethod) instrPayMethod.textContent = payMethod;
+
+    // A new Oyster card comes from a machine, so swap the steps and hide the staff card
+    const isNewCard = item.startsWith("New Oyster");
+    if (counterSteps) counterSteps.hidden = isNewCard;
+    if (machineSteps) machineSteps.hidden = !isNewCard;
+    if (staffCounterCard) staffCounterCard.hidden = isNewCard;
   }
 
   [passTypeSelect, destinationSelect, qtySelect, payMethodSelect].forEach((el) => {
@@ -245,9 +255,9 @@ document.addEventListener("DOMContentLoaded", () => {
       updateCounterSlip();
       markStepDone("book");
       if (copyFeedback) {
-        copyFeedback.textContent = "SLIP REFRESHED";
+        copyFeedback.textContent = "SELECTION CONFIRMED";
         setTimeout(() => {
-          if (copyFeedback.textContent === "SLIP REFRESHED") copyFeedback.textContent = "";
+          if (copyFeedback.textContent === "SELECTION CONFIRMED") copyFeedback.textContent = "";
         }, 2000);
       }
     });
@@ -293,11 +303,11 @@ document.addEventListener("DOMContentLoaded", () => {
       markPaidBtn.setAttribute("aria-pressed", String(markedPaidDemo));
 
       if (markedPaidDemo) {
-        payStatusText.textContent = "DEMO: MARKED PAID AT STATION COUNTER";
-        markPaidBtn.textContent = "RESET TO AWAITING COUNTER PAYMENT";
+        payStatusText.textContent = "DEMO: MARKED PAID AT STATION";
+        markPaidBtn.textContent = "RESET TO AWAITING PAYMENT";
       } else {
-        payStatusText.textContent = "AWAITING COUNTER PAYMENT AT LIVERPOOL STREET";
-        markPaidBtn.textContent = "MARK AS PAID AT COUNTER (DEMO)";
+        payStatusText.textContent = "AWAITING PAYMENT AT LIVERPOOL STREET";
+        markPaidBtn.textContent = "MARK AS PAID (DEMO)";
       }
 
       markStepDone("pay");
