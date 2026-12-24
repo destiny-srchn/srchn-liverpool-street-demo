@@ -552,6 +552,27 @@ header.site-header {
   text-transform: uppercase;
 }
 
+/* Medium screens: let the hero paragraph run a bit wider */
+@media (min-width: 641px) and (max-width: 819px) {
+  .hero-copy .lead-copy {
+    max-width: 60ch;
+  }
+}
+
+/* Phones: keep the two hero buttons on one line */
+@media (max-width: 640px) {
+  .action-group {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .action-group .action-btn {
+    flex: 1;
+    padding: 13px 6px;
+    letter-spacing: 0.06em;
+  }
+}
+
 /* =========================================================
    5. 01 VERIFY / 05 PAY (shared strip style)
    ========================================================= */
